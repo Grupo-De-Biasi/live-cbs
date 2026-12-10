@@ -41,8 +41,9 @@ h1.hl{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height
 .lead{color:#e6eefb;font-weight:500;font-size:clamp(1rem,1.5vw,1.15rem);max-width:30em}
 .when{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .when span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.85rem}
-.hosts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;max-width:560px}
-.h{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:3/4;background:#0a1a3d;border:1px solid rgba(255,255,255,.15)}
+.side{display:grid;gap:16px}
+.hosts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.h{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#0a1a3d;border:1px solid rgba(255,255,255,.15)}
 .h img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .h .tx{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88) 45%)}
 .h b{display:block;font-size:1.02rem;line-height:1.15}
@@ -82,7 +83,7 @@ h3.t em{font-style:italic;font-weight:500;color:var(--blue)}
 .final a.cta2{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:16px 34px;border-radius:14px}
 footer{background:#030818;color:#7f93ad;font-size:.8rem;padding:34px 0;text-align:center}
 footer img{height:38px;margin:0 auto 12px;opacity:.9}
-@media(max-width:960px){.hero .grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding-top:100px}.hosts{max-width:none}}
+@media(max-width:960px){.hero .grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding-top:100px}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}header.top img{height:34px}.row{grid-template-columns:1fr}.h b{font-size:.9rem}.h span{font-size:.66rem}}
 </style>
 </head>
@@ -104,12 +105,9 @@ footer img{height:38px;margin:0 auto 12px;opacity:.9}
 <span>11h às 12h</span>
 <span>LinkedIn e YouTube</span>
 </div>
-<div class="hosts">
-<div class="h"><img src="fabricio.jpg" alt="Fabrício Carneiro"><div class="tx"><b>Fabrício Carneiro</b><span>Sócio de Negócios · Tributário</span><em>Grupo De Biasi</em></div></div>
-<div class="h"><img src="Rubens%20Alexandre.png" alt="Rubens de Andrade"><div class="tx"><b>Rubens de Andrade</b><span>Supervisor de Tributos Indiretos</span><em>Grupo De Biasi</em></div></div>
-</div>
 </div>
 
+<div class="side">
 <div class="formcard" id="inscricao">
 <form id="f" novalidate>
 <h2>Quero participar</h2>
@@ -138,6 +136,11 @@ footer img{height:38px;margin:0 auto 12px;opacity:.9}
 <a class="btn yt" id="sub" href="https://www.youtube.com/@debiasi.oficial?sub_confirmation=1" target="_blank" rel="noopener">Inscreva-se no nosso canal do YouTube</a>
 <a class="btn" id="lk" href="#" target="_blank" rel="noopener">Evento no LinkedIn</a>
 </div>
+</div>
+</div>
+<div class="hosts">
+<div class="h"><img src="fabricio.jpg" alt="Fabrício Carneiro"><div class="tx"><b>Fabrício Carneiro</b><span>Sócio de Negócios · Tributário</span><em>Grupo De Biasi</em></div></div>
+<div class="h"><img src="Rubens%20Alexandre.png" alt="Rubens de Andrade"><div class="tx"><b>Rubens de Andrade</b><span>Supervisor de Tributos Indiretos</span><em>Grupo De Biasi</em></div></div>
 </div>
 </div>
 </div></div>
