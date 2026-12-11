@@ -186,7 +186,7 @@ footer img{height:38px;margin:0 auto 12px;opacity:.9}
 /* ===== CONFIGURAR ANTES DE PUBLICAR ===== */
 const CONFIG = {
 linkedinEvent: '#', // URL do evento no LinkedIn
-rdFormEndpoint: '' // endpoint do formulário RD Station (ver README)
+rdToken: '76738b2de6950769de4aec905b4e7b9c' // token público do RD Station Marketing
 };
 /* ======================================== */
 const f = document.getElementById('f'), ok = document.getElementById('ok');
@@ -199,9 +199,12 @@ for (const id of req) { const el = document.getElementById(id); if(!el.value.tri
 if(!/^\S+@\S+\.\S+$/.test(document.getElementById('email').value)){ document.getElementById('email').focus(); return; }
 if(!document.getElementById('lgpd').checked){ document.getElementById('lgpd').focus(); return; }
 const data = Object.fromEntries(new FormData(f).entries());
-data.conversion_identifier = 'live-cbs-105-14-12';
-try { if (CONFIG.rdFormEndpoint) await fetch(CONFIG.rdFormEndpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}); }
-catch(_) {}
+const btn = f.querySelector('button.cta'); btn.disabled = true; btn.textContent = 'Enviando...';
+const send = full => { const p = {conversion_identifier:'live-cbs-105-14-12', email:data.email.trim(), name:data.nome.trim(), personal_phone:data.whats.trim(), company_name:data.empresa.trim(), available_for_mailing:true, tags:['live-cbs-14-12'], legal_bases:[{category:'communications',type:'consent',status:'granted'}]};
+if (full && data.regime) p.cf_regime_tributario = data.regime;
+if (full && data.duvida && data.duvida.trim()) p.cf_duvida_cbs = data.duvida.trim();
+return fetch('https://api.rd.services/platform/conversions?api_key=' + CONFIG.rdToken, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({event_type:'CONVERSION', event_family:'CDP', payload:p})}); };
+try { const r = await send(true); if (!r.ok) await send(false); } catch(_) {}
 f.style.display='none'; ok.style.display='block';
 });
 document.getElementById('ics').addEventListener('click', () => {
