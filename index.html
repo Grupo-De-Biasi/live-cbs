@@ -41,10 +41,12 @@ h1.hl{font-weight:800;text-transform:uppercase;letter-spacing:-.02em;line-height
 .lead{color:#e6eefb;font-weight:500;font-size:clamp(1rem,1.5vw,1.15rem);max-width:30em}
 .when{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .when span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:7px 16px;font-weight:700;font-size:.85rem}
-.side{display:grid;gap:16px}
-.hosts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.h{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1/1;background:#0a1a3d;border:1px solid rgba(255,255,255,.15)}
-.h img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.split{display:grid;grid-template-columns:.85fr auto 1.15fr;gap:0 64px;align-items:stretch}
+.vr{width:2px;border-radius:2px;background:linear-gradient(180deg,transparent,#b8d4ec 12%,#b8d4ec 88%,transparent)}
+.hosts{display:grid;gap:18px}
+.hostscol .sub{margin-bottom:26px}
+.h{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:#0a1a3d;border:1px solid rgba(255,255,255,.15)}
+.h img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .h .tx{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 14px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.88) 45%)}
 .h b{display:block;font-size:1.02rem;line-height:1.15}
 .h span{display:block;color:#cfd6e2;font-size:.74rem;font-weight:500;margin-top:5px;line-height:1.3}
@@ -71,7 +73,7 @@ section{padding:80px 0}
 h3.t{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;line-height:1.15;margin-bottom:10px}
 h3.t em{font-style:italic;font-weight:500;color:var(--blue)}
 .sub{color:#586673;max-width:40em;margin-bottom:38px}
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .c{background:#fff;border-radius:20px;padding:26px 22px;border:1px solid #e3e9ee;box-shadow:0 10px 30px rgba(7,26,74,.06)}
 .c b.n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--navy);color:#fff;font-weight:800;margin-bottom:14px}
 .c h4{font-size:1.02rem;margin-bottom:6px}.c p{font-size:.88rem;color:#586673}
@@ -83,7 +85,7 @@ h3.t em{font-style:italic;font-weight:500;color:var(--blue)}
 .final a.cta2{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:16px 34px;border-radius:14px}
 footer{background:#030818;color:#7f93ad;font-size:.8rem;padding:34px 0;text-align:center}
 footer img{height:38px;margin:0 auto 12px;opacity:.9}
-@media(max-width:960px){.hero .grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding-top:100px}}
+@media(max-width:960px){.split{grid-template-columns:1fr;gap:40px 0}.vr{display:none}.hero .grid{grid-template-columns:1fr}.hero{padding-top:100px}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}header.top img{height:34px}.row{grid-template-columns:1fr}.h b{font-size:.9rem}.h span{font-size:.66rem}}
 </style>
 </head>
@@ -138,14 +140,21 @@ footer img{height:38px;margin:0 auto 12px;opacity:.9}
 </div>
 </div>
 </div>
+</div>
+</div></div>
+
+<section class="light"><div class="wrap">
+<div class="split">
+<div class="hostscol">
+<h3 class="t">Quem <em>apresenta</em></h3>
+<p class="sub">Especialistas do Grupo De Biasi, há 36 anos entregando resultados de confiança.</p>
 <div class="hosts">
 <div class="h"><img src="fabricio.jpg" alt="Fabrício Carneiro"><div class="tx"><b>Fabrício Carneiro</b><span>Sócio de Negócios · Tributário</span><em>Grupo De Biasi</em></div></div>
 <div class="h"><img src="Rubens%20Alexandre.png" alt="Rubens de Andrade"><div class="tx"><b>Rubens de Andrade</b><span>Supervisor de Tributos Indiretos</span><em>Grupo De Biasi</em></div></div>
 </div>
 </div>
-</div></div>
-
-<section class="light"><div class="wrap">
+<div class="vr" aria-hidden="true"></div>
+<div class="contentcol">
 <h3 class="t">O que você vai levar <em>da live</em></h3>
 <p class="sub">Conteúdo direto ao ponto, com exemplos de cálculo para aplicar na sua empresa já na próxima proposta.</p>
 <div class="cards">
@@ -153,6 +162,8 @@ footer img{height:38px;margin:0 auto 12px;opacity:.9}
 <div class="c"><b class="n">2</b><h4>O cálculo do impacto</h4><p>Passo a passo com um exemplo completo, da receita líquida desejada ao preço final.</p></div>
 <div class="c"><b class="n">3</b><h4>ICMS na jogada</h4><p>A discussão sobre a CBS na base do ICMS e a posição mais prudente para precificar.</p></div>
 <div class="c"><b class="n">4</b><h4>Impacto na margem</h4><p>Reajustar, travar ou renegociar: o efeito de cada decisão na margem de contribuição.</p></div>
+</div>
+</div>
 </div>
 <div class="calc">
 <div class="eq">11,34% <i>→</i> <u>10,5%</u></div>
